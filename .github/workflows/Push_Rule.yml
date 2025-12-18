@@ -1,4 +1,4 @@
-
+# solo permite que hotfix y release puedan mezclar cambios con esta rama
 name: Enforce PR source branch naming
 
 on:
