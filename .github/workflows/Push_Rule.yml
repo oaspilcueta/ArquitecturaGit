@@ -1,0 +1,17 @@
+
+name: Enforce PR source branch naming
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+jobs:
+  enforce-branch-prefix:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          SRC="${{ github.head_ref }}"
+          if [[ ! "$SRC" =~ ^(main/|hotfix/|release/) ]]; then
+            echo "Error: branch must start with 'hotfix/' or 'release/'"
+            exit 1
+          fi
